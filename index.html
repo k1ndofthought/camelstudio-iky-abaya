@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IKY Abaya — Chic. Modest. Confident.</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:        #1A1A1A;   
+    --blush:      #FFF0EF;   
+    --blush-deep: #F9DEDC;   
+    --rose:       #8B3A43;   
+    --line:       rgba(26,26,26,0.08);
+  }
+
+  body { background: var(--blush); color: var(--ink); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Bodoni Moda', serif; }
+
+  .stretch { display: inline-block; transform: scaleY(1.4); transform-origin: bottom; letter-spacing: -0.05em; }
+  .stretch-up { display: inline-block; transform: scaleY(1.4); transform-origin: top; letter-spacing: -0.05em; }
+
+  .watermark {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Bodoni Moda', serif; font-size: clamp(250px, 45vw, 600px);
+    color: var(--rose); opacity: 0.03; white-space: nowrap; pointer-events: none; z-index: 0;
+  }
+
+  .product-card img { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+  .product-card:hover img { transform: scale(1.05); }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  .marquee-track { display: flex; width: max-content; animation: marquee-scroll 45s linear infinite; }
+  @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .promo-track { display: flex; width: max-content; white-space: nowrap; animation: marquee-scroll 34s linear infinite; }
+
+  .glass { background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(12px); }
+
+  .size-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+  .color-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+  @keyframes shake {
+    10%,90%{ transform: translateX(-1px); }
+    20%,80%{ transform: translateX(2px); }
+    30%,50%,70%{ transform: translateX(-4px); }
+    40%,60%{ transform: translateX(4px); }
+  }
+  .shake{ animation: shake 0.4s; }
+
+  @keyframes bounce-bag {
+    0%,100%{ transform: scale(1); }
+    30%{ transform: scale(1.2); }
+    50%{ transform: scale(0.92); }
+    70%{ transform: scale(1.05); }
+  }
+  .bounce-bag{ animation: bounce-bag 420ms ease; }
+
+  #toast{
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: white; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 12px 24px; border-radius: 9999px; z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity 250ms ease, transform 250ms ease;
+  }
+  #toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+
+<body class="antialiased selection:bg-[var(--rose)] selection:text-white">
+
+<div class="bg-[var(--ink)] overflow-hidden">
+  <div id="promoTrack" class="promo-track py-2.5 text-white text-[11px] sm:text-xs tracking-[0.15em] uppercase"></div>
+</div>
+
+<header class="sticky top-0 z-50 glass border-b border-[var(--line)]">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+        <img id="logoImg" src="" alt="IKY" class="hidden h-10 w-auto rounded-full">
+        <div class="flex flex-col leading-none">
+            <span class="font-display font-bold text-2xl tracking-tighter">IKY</span>
+            <span class="text-[9px] uppercase tracking-[0.3em] opacity-60">Abaya</span>
+        </div>
+    </div>
+    
+    <button id="openBagBtn" class="relative flex items-center gap-3 bg-[var(--ink)] text-white px-6 py-2.5 rounded-full text-xs transition-all hover:bg-[var(--rose)]">
+      <span class="tracking-widest uppercase">Bag</span>
+      <span id="cartCount" class="flex items-center justify-center bg-white text-[var(--ink)] font-bold rounded-full w-5 h-5 text-[10px]">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="relative min-h-[75vh] flex items-center justify-center overflow-hidden px-6">
+    <span class="watermark">IKY</span>
+    <div class="relative z-10 text-center max-w-4xl reveal active">
+      <h1 class="font-display font-bold text-7xl md:text-[10rem] leading-[0.8] mb-6">
+        I<span class="stretch">K</span><span class="stretch-up">Y</span>
+      </h1>
+      <p class="font-display italic text-xl md:text-2xl text-[var(--ink)]/80 mb-8">Chic. Modest. Confident.</p>
+      <a href="#products" class="inline-block min-w-[200px] bg-[var(--ink)] text-white px-8 py-4 rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[var(--rose)] transition-all shadow-xl">
+        Shop Collection
+      </a>
+      <p id="locationLine" class="mt-12 text-[10px] uppercase tracking-[0.4em] opacity-40"></p>
+    </div>
+  </section>
+
+  <!-- Why Shop IKY -->
+  <section class="max-w-5xl mx-auto px-6 pb-24 grid grid-cols-1 sm:grid-cols-3 gap-10 text-center reveal">
+    <div>
+      <p class="font-display text-3xl font-bold mb-2">I</p>
+      <h3 class="font-display font-bold text-lg mb-1">Considered Design</h3>
+      <p class="text-sm text-[var(--ink)]/60">Modest silhouettes cut for how you actually move through your day.</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl font-bold mb-2">II</p>
+      <h3 class="font-display font-bold text-lg mb-1">One of a Kind</h3>
+      <p class="text-sm text-[var(--ink)]/60">Small batches, not mass racks — every piece is limited.</p>
+    </div>
+    <div>
+      <p class="font-display text-3xl font-bold mb-2">III</p>
+      <h3 class="font-display font-bold text-lg mb-1">Straight to Us</h3>
+      <p class="text-sm text-[var(--ink)]/60">No accounts, no carts to abandon — message us directly and we'll confirm it by hand.</p>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <section class="py-12 border-y border-[var(--line)] overflow-hidden">
+    <div id="marqueeTrack" class="marquee-track"></div>
+  </section>
+
+  <!-- Product Grid -->
+  <section id="products" class="max-w-7xl mx-auto px-6 py-32">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4 reveal">
+        <div>
+            <h2 class="font-display text-5xl md:text-6xl font-bold">The Collection</h2>
+            <p class="text-[var(--rose)] font-display italic mt-2 text-lg">Every piece made with care.</p>
+        </div>
+        <div class="h-[1px] flex-1 bg-[var(--line)] mx-8 hidden md:block mb-4"></div>
+    </div>
+    
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16"></div>
+  </section>
+</main>
+
+<footer class="bg-[var(--ink)] text-white/40 py-20 px-6">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+    <div><span class="font-display font-bold text-3xl text-white">IKY</span></div>
+    <div id="footerAddress" class="text-[10px] uppercase tracking-[0.3em]"></div>
+    <div class="flex gap-8 text-[10px] uppercase tracking-widest">
+        <a id="igLink" href="#" target="_blank" class="hover:text-white">Instagram</a>
+        <a id="ttLink" href="#" target="_blank" class="hover:text-white">TikTok</a>
+        <a id="camelCredit" href="#" target="_blank" class="hover:text-white">Site by Camel Studio</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Overlay (Size Selection Happens Here) -->
+<div id="quickViewOverlay" class="fixed inset-0 bg-[var(--ink)]/80 backdrop-blur-md z-[100] hidden items-center justify-center p-2 sm:p-4">
+    <div class="bg-[var(--blush)] w-full max-w-4xl max-h-[94vh] rounded-2xl sm:rounded-3xl overflow-y-auto shadow-2xl flex flex-col md:flex-row relative">
+        <button id="closeQuickViewBtn" class="absolute top-3 right-3 sm:top-6 sm:right-6 z-10 bg-white/80 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg text-sm">✕</button>
+        <div class="w-full md:w-1/2 relative bg-neutral-200 aspect-[4/5] sm:aspect-[3/4] md:aspect-auto md:h-auto shrink-0">
+            <img id="qvImage" src="" class="w-full h-full object-cover">
+            <button id="qvPrevBtn" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 bg-white/90 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-lg text-sm">‹</button>
+            <button id="qvNextBtn" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-white/90 w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-lg text-sm">›</button>
+            <div id="qvDots" class="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 flex gap-2"></div>
+        </div>
+        <div class="w-full md:w-1/2 p-5 sm:p-8 md:p-10 flex flex-col">
+            <h2 id="qvName" class="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-1 sm:mb-2"></h2>
+            <p id="qvPrice" class="text-lg sm:text-xl font-display italic text-[var(--rose)] mb-4 sm:mb-6"></p>
+
+            <!-- COLOUR SELECTION (only shown for products with colour variants) -->
+            <div id="qvColorRow" class="hidden mb-4 sm:mb-6">
+                <label class="text-[10px] uppercase tracking-widest opacity-50 block mb-2 sm:mb-3">Colour: <span id="qvColorName" class="normal-case opacity-100 font-semibold"></span></label>
+                <div id="qvColors" class="flex flex-wrap gap-2"></div>
+                <p id="colorError" class="hidden text-xs text-[var(--rose)] mt-2">Please pick a colour first.</p>
+            </div>
+
+            <!-- SIZE SELECTION -->
+            <div class="mb-4 sm:mb-6">
+                <label class="text-[10px] uppercase tracking-widest opacity-50 block mb-2 sm:mb-3">Choose Your Size</label>
+                <div class="flex flex-wrap gap-2">
+                    <button class="size-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[var(--line)] text-xs font-bold" onclick="selectSize('52', this)">52</button>
+                    <button class="size-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[var(--line)] text-xs font-bold" onclick="selectSize('54', this)">54</button>
+                    <button class="size-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[var(--line)] text-xs font-bold" onclick="selectSize('56', this)">56</button>
+                    <button class="size-btn w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[var(--line)] text-xs font-bold" onclick="selectSize('58', this)">58</button>
+                    <button class="size-btn relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[var(--line)] text-xs font-bold" onclick="selectSize('60', this)">
+                        60
+                        <span class="absolute -top-2 -right-2 bg-[var(--rose)] text-white text-[7px] px-1.5 py-0.5 rounded-full leading-none">Rare</span>
+                    </button>
+                </div>
+                <p id="sizeError" class="hidden text-xs text-[var(--rose)] mt-2">Please pick a size first.</p>
+            </div>
+
+            <div class="mb-4 sm:mb-6 flex items-center justify-between">
+                <label class="text-[10px] uppercase tracking-widest opacity-50">Quantity</label>
+                <div class="flex items-center gap-3 text-sm">
+                    <button id="qvQtyMinus" class="w-8 h-8 rounded-full border border-[var(--line)]">−</button>
+                    <span id="qvQty">1</span>
+                    <button id="qvQtyPlus" class="w-8 h-8 rounded-full border border-[var(--line)]">+</button>
+                </div>
+            </div>
+
+            <p id="qvDescription" class="text-sm text-[var(--ink)]/60 leading-relaxed mb-4 sm:mb-6 flex-1"></p>
+            <button id="confirmBagBtn" class="w-full bg-[var(--ink)] text-white py-4 sm:py-5 rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[var(--rose)] transition-all">Bag it</button>
+        </div>
+    </div>
+</div>
+
+<!-- Bag Sidebar -->
+<div id="bagOverlay" class="fixed inset-0 bg-[var(--ink)]/60 backdrop-blur-sm z-[110] hidden"></div>
+<aside id="bagSidebar" class="fixed top-0 right-0 h-full w-full sm:w-[450px] glass z-[120] translate-x-full transition-transform duration-500 flex flex-col shadow-2xl">
+    <div class="p-8 border-b border-[var(--line)] flex justify-between items-center">
+        <h3 class="font-display text-2xl font-bold">Your Bag</h3>
+        <button id="closeBagBtn" class="text-2xl">&times;</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-8 space-y-6"></div>
+    <div class="p-8 bg-white/30 border-t border-[var(--line)]">
+        <div class="flex justify-between items-center mb-6">
+            <span class="text-[10px] uppercase tracking-widest opacity-60">Subtotal</span>
+            <span id="cartSubtotal" class="font-display text-xl font-bold">0 Birr</span>
+        </div>
+        <button id="proceedBtn" class="w-full bg-[var(--ink)] text-white py-5 rounded-full text-xs uppercase tracking-[0.2em] hover:bg-[var(--rose)]">Proceed to Details</button>
+    </div>
+</aside>
+
+<!-- FULL ORDER DETAILS FORM (Restored) -->
+<div id="checkoutOverlay" class="fixed inset-0 bg-[var(--ink)]/80 backdrop-blur-md z-[130] hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[var(--blush)] w-full max-w-lg rounded-3xl p-8 shadow-2xl my-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="font-display text-3xl font-bold">Order Details</h3>
+            <button id="closeCheckoutBtn" class="opacity-40 text-xl">✕</button>
+        </div>
+        <form id="checkoutForm" class="space-y-5">
+            <div>
+                <label class="text-[10px] uppercase tracking-widest opacity-50 mb-1 block">Your Name *</label>
+                <input required type="text" id="custName" class="w-full bg-white border border-[var(--line)] rounded-xl px-5 py-3 outline-none">
+            </div>
+            <div>
+                <label class="text-[10px] uppercase tracking-widest opacity-50 mb-1 block">Phone Number (Optional)</label>
+                <input type="tel" id="custPhone" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 09XXXXXXXX" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="w-full bg-white border border-[var(--line)] rounded-xl px-5 py-3 outline-none">
+            </div>
+            
+            <div class="flex p-1 bg-[var(--blush-deep)] rounded-full">
+                <button type="button" id="pickupBtn" class="flex-1 py-2.5 rounded-full text-[10px] uppercase tracking-widest transition-all">Pickup</button>
+                <button type="button" id="deliveryBtn" class="flex-1 py-2.5 rounded-full text-[10px] uppercase tracking-widest transition-all">Delivery</button>
+            </div>
+
+            <div id="deliveryFields" class="hidden">
+                <label class="text-[10px] uppercase tracking-widest opacity-50 mb-1 block">Delivery Address *</label>
+                <input type="text" id="custAddress" class="w-full bg-white border border-[var(--line)] rounded-xl px-5 py-3 outline-none">
+            </div>
+
+            <div>
+                <label class="text-[10px] uppercase tracking-widest opacity-50 mb-1 block">Preferred Time</label>
+                <input type="text" id="custTime" placeholder="e.g. Tomorrow afternoon" class="w-full bg-white border border-[var(--line)] rounded-xl px-5 py-3 outline-none">
+            </div>
+            
+            <div>
+                <label class="text-[10px] uppercase tracking-widest opacity-50 mb-1 block">Notes</label>
+                <textarea id="custNotes" rows="2" placeholder="Any specific requests?" class="w-full bg-white border border-[var(--line)] rounded-xl px-5 py-3 outline-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+                <button type="button" data-channel="whatsapp" class="confirm-btn bg-[#25D366] text-white py-4 rounded-full text-[10px] uppercase font-bold">WhatsApp</button>
+                <button type="button" data-channel="telegram" class="confirm-btn bg-[#0088CC] text-white py-4 rounded-full text-[10px] uppercase font-bold">Telegram</button>
+            </div>
+            <p id="formError" class="hidden text-xs text-[var(--rose)] text-center"></p>
+        </form>
+    </div>
+</div>
+
+<script>
+const BUSINESS_CONFIG = {
+  businessName: "IKY Abaya",
+  logoUrl: "https://i.ibb.co/wFCS1SBC/572217963-17930434485107817-2864010185904740980-n.jpg",
+  currencySuffix: "Birr",
+  businessPhoneNumber: "251941225368",
+  telegramUsername: "ikram_abb",
+  instagramHandle: "iky__abaya",
+  tiktokHandle: "iky_abaya",
+  address: "Bethel Zeymo Mall, Ground Floor, G-011",
+  camelStudioUrl: "https://camel-studio-tau.vercel.app/",
+  promoPercent: 15, // applies to every product, site-wide
+  products: [
+    { id: 1, name: "Sable Drape", featured: false, price: 9500,
+      description: "A signature layered look — pick your colour.",
+      colors: ["Yellow", "Purple", "Red", "Blue"],
+      images: ["https://i.ibb.co/4ZzzFNbV/abaya1.jpg", "https://i.ibb.co/Rpv2R0yb/abaya2.jpg", "https://i.ibb.co/dwbMn02x/IMG-9282.png", "https://i.ibb.co/sd22gXwC/IMG-9283.png"] },
+
+    { id: 2, name: "Sahara Bloom", featured: true, price: 6500,
+      description: "Clean lines with a soft, easy drape.",
+      images: ["https://i.ibb.co/3mzzMMvW/abaya3.png"] },
+
+    { id: 3, name: "Ivory Mist", featured: false, price: 7000,
+      description: "Understated and effortless, made to move with you.",
+      images: ["https://i.ibb.co/v4d8yQqb/abaya4.png"] },
+
+    { id: 4, name: "Velvet Noor", featured: false, price: 8000,
+      description: "Structured shoulders, a considered finish.",
+      images: ["https://i.ibb.co/XxdGjqYB/abaya5.png"] },
+
+    { id: 5, name: "Amara Wrap", featured: false, price: 12000,
+      description: "Two views of a quiet statement piece.",
+      images: ["https://i.ibb.co/xtLF0gTp/abaya7.png", "https://i.ibb.co/RGcpDy1J/IMG-4997.png"] },
+
+    { id: 6, name: "Obsidian Veil", featured: false, price: 7500,
+      description: "Modern silhouette — pick your colour.",
+      colors: ["Brown", "Green"],
+      images: ["https://i.ibb.co/k2sw1mCZ/IMG-9274.png", "https://i.ibb.co/cKhxBR05/IMG-9275.png"] },
+
+    { id: 7, name: "Rosewood Aya", featured: true, price: 7000,
+      description: "A gentle, everyday-elegant staple.",
+      images: ["https://i.ibb.co/99Qj0sY4/IMG-9276.png"] },
+
+    { id: 8, name: "Celeste Fold", featured: false, price: 8500,
+      description: "Refined simplicity, cut for confidence.",
+      images: ["https://i.ibb.co/RGDTCvjY/IMG-9277.png"] },
+
+    { id: 9, name: "Nyla Elegance", featured: false, price: 11000,
+      description: "IKY's newest edition — pick your colour.",
+      colors: ["Black", "Brown", "Grey", "Silver"],
+      images: ["https://i.ibb.co/RTwnbXrC/IMG-9278.png", "https://i.ibb.co/nqb9PLjb/IMG-9279.png", "https://i.ibb.co/cKPrBsMg/IMG-9280.png", "https://i.ibb.co/C3cfYwvd/IMG-9281.png"] }
+  ]
+};
+
+let bag = [];
+let qvId = null, qvIdx = 0, currentSize = null, currentColor = null, qvQty = 1;
+let fulfillment = 'pickup';
+
+const money = n => n.toLocaleString('en-US') + ' ' + BUSINESS_CONFIG.currencySuffix;
+const findP = id => BUSINESS_CONFIG.products.find(p => p.id === id);
+// Real, chargeable price after the site-wide promo — rounded to a clean 50.
+const discountedPrice = price => Math.round(price * (100 - BUSINESS_CONFIG.promoPercent) / 100 / 50) * 50;
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = BUSINESS_CONFIG.products.map(p => `
+    <div class="product-card group reveal relative bg-white/30 p-5 rounded-[2.5rem]">
+      ${p.featured ? `<span class="absolute top-3 left-3 z-10 bg-[var(--rose)] text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Bestseller</span>` : ''}
+      <div class="relative aspect-[4/5] overflow-hidden rounded-[2rem] mb-6 cursor-pointer" onclick="openQV(${p.id})">
+        <img src="${p.images[0]}" class="w-full h-full object-cover">
+        ${p.images.length > 1 ? `<div class="absolute bottom-4 right-4 bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest">${p.images.length} ${p.colors ? 'Colours' : 'Views'}</div>` : ''}
+      </div>
+      <div class="text-center px-2">
+        <h3 class="font-display text-2xl font-bold mb-1">${p.name}</h3>
+        <p class="mb-4">
+          <span class="text-xs line-through opacity-40 mr-2">${money(p.price)}</span>
+          <span class="font-display italic text-[var(--rose)] font-semibold">${money(discountedPrice(p.price))}</span>
+        </p>
+        <button onclick="openQV(${p.id})" class="w-full bg-[var(--ink)] text-white py-4 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-[var(--rose)] transition-all">Bag it</button>
+      </div>
+    </div>
+  `).join('');
+  observeReveals();
+}
+
+function openQV(id) {
+    qvId = id; qvIdx = 0; currentSize = null; currentColor = null; qvQty = 1;
+    document.getElementById('qvQty').textContent = qvQty;
+    const p = findP(id);
+    document.getElementById('qvName').textContent = p.name;
+    document.getElementById('qvPrice').innerHTML = `<span class="text-sm line-through opacity-40 mr-2">${money(p.price)}</span><span class="text-[var(--rose)] font-semibold">${money(discountedPrice(p.price))}</span>`;
+    document.getElementById('qvDescription').textContent = p.description;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sizeError').classList.add('hidden');
+    document.getElementById('colorError').classList.add('hidden');
+
+    const colorRow = document.getElementById('qvColorRow');
+    if(p.colors){
+        colorRow.classList.remove('hidden');
+        document.getElementById('qvColors').innerHTML = p.colors.map((c, i) =>
+            `<button class="color-btn px-3 py-2 rounded-xl border border-[var(--line)] text-xs font-bold" onclick="selectColor(${i})">${c}</button>`
+        ).join('');
+        document.getElementById('qvColorName').textContent = '';
+    } else {
+        colorRow.classList.add('hidden');
+    }
+
+    updateQVImg();
+    document.getElementById('quickViewOverlay').classList.replace('hidden', 'flex');
+}
+
+function selectColor(index){
+    qvIdx = index;
+    const p = findP(qvId);
+    currentColor = p.colors[index];
+    document.querySelectorAll('.color-btn').forEach((b, i) => b.classList.toggle('active', i === index));
+    document.getElementById('qvColorName').textContent = currentColor;
+    document.getElementById('colorError').classList.add('hidden');
+    updateQVImg();
+}
+
+document.getElementById('qvQtyMinus').onclick = () => {
+    qvQty = Math.max(1, qvQty - 1);
+    document.getElementById('qvQty').textContent = qvQty;
+};
+document.getElementById('qvQtyPlus').onclick = () => {
+    qvQty += 1;
+    document.getElementById('qvQty').textContent = qvQty;
+};
+
+function updateQVImg() {
+    const p = findP(qvId);
+    document.getElementById('qvImage').src = p.images[qvIdx];
+    document.getElementById('qvDots').innerHTML = p.images.map((_, i) => `<span class="w-1.5 h-1.5 rounded-full ${i === qvIdx ? 'bg-[var(--rose)] w-4' : 'bg-black/20'} transition-all"></span>`).join('');
+    document.getElementById('qvPrevBtn').style.display = p.images.length > 1 ? 'block' : 'none';
+    document.getElementById('qvNextBtn').style.display = p.images.length > 1 ? 'block' : 'none';
+}
+
+function selectSize(size, el) {
+    currentSize = size;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('sizeError').classList.add('hidden');
+}
+
+document.getElementById('confirmBagBtn').onclick = () => {
+    const p = findP(qvId);
+    if(!currentSize){
+        const err = document.getElementById('sizeError');
+        err.classList.remove('hidden');
+        const row = document.querySelector('.size-btn').parentElement;
+        row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
+        return;
+    }
+    if(p.colors && !currentColor){
+        const err = document.getElementById('colorError');
+        err.classList.remove('hidden');
+        const row = document.getElementById('qvColors');
+        row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
+        return;
+    }
+    const existing = bag.find(item => item.id === qvId && item.size === currentSize && item.color === currentColor);
+    if(existing){ existing.qty += qvQty; } else { bag.push({ id: qvId, size: currentSize, color: currentColor, qty: qvQty }); }
+    updateBagUI();
+    document.getElementById('quickViewOverlay').classList.replace('flex', 'hidden');
+    showToast('Added to your bag');
+};
+
+let toastTimer = null;
+function showToast(msg){
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+
+    const bagBtn = document.getElementById('openBagBtn');
+    bagBtn.classList.remove('bounce-bag');
+    void bagBtn.offsetWidth;
+    bagBtn.classList.add('bounce-bag');
+};
+
+function updateBagUI() {
+    document.getElementById('cartCount').textContent = bag.reduce((sum, item) => sum + item.qty, 0);
+    const subtotal = bag.reduce((sum, item) => sum + discountedPrice(findP(item.id).price) * item.qty, 0);
+    document.getElementById('cartSubtotal').textContent = money(subtotal);
+    
+    const container = document.getElementById('cartItems');
+    if(bag.length === 0) {
+        container.innerHTML = `<p class="text-center opacity-40 text-xs py-10 uppercase tracking-widest">Bag is empty</p>`;
+    } else {
+        container.innerHTML = bag.map((item, idx) => {
+            const p = findP(item.id);
+            return `
+                <div class="flex gap-4 items-center bg-white/40 p-4 rounded-2xl">
+                    <img src="${p.images[0]}" class="w-16 h-20 object-cover rounded-xl shadow-sm">
+                    <div class="flex-1">
+                        <h4 class="font-display font-bold text-sm">${p.name}</h4>
+                        <p class="text-[10px] font-bold opacity-60">${item.color ? item.color + ' • ' : ''}Size: ${item.size} • ${money(discountedPrice(p.price))}</p>
+                        <div class="flex items-center gap-2 mt-1 text-xs">
+                            <button onclick="adjustQty(${idx}, -1)" class="w-6 h-6 rounded-full border border-[var(--line)]">−</button>
+                            <span>${item.qty}</span>
+                            <button onclick="adjustQty(${idx}, 1)" class="w-6 h-6 rounded-full border border-[var(--line)]">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeItem(${idx})" class="text-xl opacity-30">&times;</button>
+                </div>
+            `;
+        }).join('');
+    }
+}
+
+// Scroll reveal — .reveal elements fade/slide in once they enter the viewport.
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('active');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+function observeReveals(){
+  document.querySelectorAll('.reveal:not(.active)').forEach(el => revealObserver.observe(el));
+}
+
+window.removeItem = (idx) => { bag.splice(idx, 1); updateBagUI(); };
+window.adjustQty = (idx, delta) => {
+    bag[idx].qty += delta;
+    if(bag[idx].qty <= 0) bag.splice(idx, 1);
+    updateBagUI();
+};
+
+document.getElementById('proceedBtn').onclick = () => {
+    document.getElementById('bagSidebar').classList.add('translate-x-full');
+    document.getElementById('bagOverlay').classList.add('hidden');
+    document.getElementById('checkoutOverlay').classList.replace('hidden', 'flex');
+};
+
+// Toggle fulfillment
+function setFulfillment(mode) {
+    fulfillment = mode;
+    const isD = mode === 'delivery';
+    document.getElementById('pickupBtn').className = `flex-1 py-2.5 rounded-full text-[10px] uppercase tracking-widest ${!isD ? 'bg-[var(--ink)] text-white shadow-lg' : 'opacity-40'}`;
+    document.getElementById('deliveryBtn').className = `flex-1 py-2.5 rounded-full text-[10px] uppercase tracking-widest ${isD ? 'bg-[var(--ink)] text-white shadow-lg' : 'opacity-40'}`;
+    document.getElementById('deliveryFields').classList.toggle('hidden', !isD);
+}
+document.getElementById('pickupBtn').onclick = () => setFulfillment('pickup');
+document.getElementById('deliveryBtn').onclick = () => setFulfillment('delivery');
+
+// Final Checkout Confirmation
+document.querySelectorAll('.confirm-btn').forEach(btn => {
+    btn.onclick = () => {
+        const errorEl = document.getElementById('formError');
+        errorEl.classList.add('hidden');
+
+        const name = document.getElementById('custName').value.trim();
+        if(!name){
+            errorEl.textContent = 'Please enter your name so we know who is ordering.';
+            errorEl.classList.remove('hidden');
+            return;
+        }
+        if(bag.length === 0){
+            errorEl.textContent = 'Your bag is empty — add a piece from the collection first.';
+            errorEl.classList.remove('hidden');
+            return;
+        }
+        const address = document.getElementById('custAddress').value.trim();
+        if(fulfillment === 'delivery' && !address){
+            errorEl.textContent = 'Please add a delivery address, or switch to Pickup.';
+            errorEl.classList.remove('hidden');
+            return;
+        }
+
+        let text = `NEW ORDER: IKY ABAYA\n--------------------------\n`;
+        bag.forEach(item => {
+            const p = findP(item.id);
+            const colorPart = item.color ? ` (Colour: ${item.color})` : '';
+            text += `• ${item.qty}x ${p.name} (Size: ${item.size})${colorPart} - ${money(discountedPrice(p.price) * item.qty)}\n`;
+        });
+        text += `--------------------------\n`;
+        text += `Total: ${document.getElementById('cartSubtotal').textContent}\n\n`;
+        text += `Customer: ${name}\n`;
+        text += `Phone: ${document.getElementById('custPhone').value || 'N/A'}\n`;
+        text += `Type: ${fulfillment.toUpperCase()}\n`;
+        if(fulfillment === 'delivery') text += `Address: ${address}\n`;
+        if(document.getElementById('custTime').value) text += `Time: ${document.getElementById('custTime').value}\n`;
+        if(document.getElementById('custNotes').value) text += `Notes: ${document.getElementById('custNotes').value}\n`;
+
+        const url = (btn.dataset.channel === 'whatsapp' ? `https://wa.me/${BUSINESS_CONFIG.businessPhoneNumber}` : `https://t.me/${BUSINESS_CONFIG.telegramUsername}`) + "?text=" + encodeURIComponent(text);
+        window.open(url, '_blank');
+    }
+});
+
+// Layout Init
+document.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+    observeReveals();
+    const images = BUSINESS_CONFIG.products.flatMap(p => p.images);
+    document.getElementById('marqueeTrack').innerHTML = [...images, ...images].map(src => `<div class="w-48 h-64 mx-3 rounded-[1.5rem] overflow-hidden opacity-80"><img src="${src}" class="w-full h-full object-cover"></div>`).join('');
+    document.getElementById('locationLine').textContent = BUSINESS_CONFIG.address;
+    document.getElementById('footerAddress').textContent = BUSINESS_CONFIG.address;
+    const promoPhrase = `✦ &nbsp; Welcome to online shopping at IKY Abaya — Enjoy ${BUSINESS_CONFIG.promoPercent}% off on all orders &nbsp;`;
+    const promoUnit = promoPhrase.repeat(6);
+    document.getElementById('promoTrack').innerHTML = promoUnit + promoUnit;
+    document.getElementById('igLink').href = 'https://instagram.com/' + BUSINESS_CONFIG.instagramHandle;
+    document.getElementById('ttLink').href = 'https://www.tiktok.com/@' + BUSINESS_CONFIG.tiktokHandle;
+    document.getElementById('camelCredit').href = BUSINESS_CONFIG.camelStudioUrl;
+    if(BUSINESS_CONFIG.logoUrl) { document.getElementById('logoImg').src = BUSINESS_CONFIG.logoUrl; document.getElementById('logoImg').classList.remove('hidden'); }
+});
+
+// UI Toggles
+document.getElementById('openBagBtn').onclick = () => { document.getElementById('bagSidebar').classList.remove('translate-x-full'); document.getElementById('bagOverlay').classList.remove('hidden'); };
+document.getElementById('closeBagBtn').onclick = () => { document.getElementById('bagSidebar').classList.add('translate-x-full'); document.getElementById('bagOverlay').classList.add('hidden'); };
+document.getElementById('closeQuickViewBtn').onclick = () => document.getElementById('quickViewOverlay').classList.replace('flex', 'hidden');
+document.getElementById('closeCheckoutBtn').onclick = () => document.getElementById('checkoutOverlay').classList.replace('flex', 'hidden');
+document.getElementById('qvNextBtn').onclick = () => {
+    const p = findP(qvId);
+    const next = (qvIdx + 1) % p.images.length;
+    if(p.colors){ selectColor(next); } else { qvIdx = next; updateQVImg(); }
+};
+document.getElementById('qvPrevBtn').onclick = () => {
+    const p = findP(qvId);
+    const prev = (qvIdx - 1 + p.images.length) % p.images.length;
+    if(p.colors){ selectColor(prev); } else { qvIdx = prev; updateQVImg(); }
+};
+setFulfillment('pickup');
+</script>
+<div id="toast">Added to your bag</div>
+
+</body>
+</html>
